@@ -46,10 +46,23 @@ Extension fields are preserved but not schema-validated.
 - Owning pgSTAC table migrations through AshPostgres.
 - Proxying or rendering tiles.
 
+## Roadmap Boundary
+
+Future work should improve Elixir integration around this adapter: raw search
+coverage, STAC response-map helpers, and small host-app examples. It should not
+move pgSTAC schema ownership, ingestion, tile rendering, or auth policy into this
+library.
+
 ## SQL Boundary
 
 All direct SQL belongs in `AshStac.Pgstac`. Other modules should work with typed
 STAC documents and adapter functions instead of reaching into pgSTAC tables.
+
+## API Helper Boundary
+
+`AshStac.Api` returns STAC API-style maps and links from adapter results. It does
+not define routes, controllers, Plug behavior, content negotiation, auth, or
+caching. Host applications own those concerns.
 
 ## Ash Facade Boundary
 

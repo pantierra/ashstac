@@ -25,6 +25,7 @@ or tile renderer.
 - JSON encode/decode with unknown field preservation.
 - Core STAC 1.1.0 required-field validation.
 - A thin Postgrex-backed pgSTAC adapter.
+- Plain-map helpers for STAC API-style responses and links.
 - Optional Ash resources/actions over the adapter.
 - TiTiler.PgSTAC URL helpers.
 - A minimal Docker Compose stack for local exploration.
@@ -37,6 +38,12 @@ or tile renderer.
 - Tile rendering or proxying.
 - Asset signing or auth policy.
 - A large ingestion framework.
+
+## Roadmap
+
+`AshStac` will stay small. The useful direction is better Elixir integration:
+stronger pgSTAC adapter coverage, plain-map helpers for STAC API responses, and
+examples that fit Phoenix/Ash host apps without adding framework ownership here.
 
 ## Basic Document Usage
 
@@ -93,6 +100,17 @@ all pgSTAC calls behind this adapter.
 `search_items/2` decodes each returned feature as a full `AshStac.Item`. Use raw
 `search/2` when passing `fields` projections or when you want the pgSTAC
 FeatureCollection exactly as returned.
+
+## API Response Helpers
+
+`AshStac.Api` builds plain maps that a host Phoenix app can pass to `json/2`.
+It does not provide controllers or routes.
+
+```elixir
+with {:ok, collection} <- AshStac.Pgstac.get_collection(conn, "example-cogs") do
+  AshStac.Api.collection_response(collection, "https://stac.example.test")
+end
+```
 
 ## Ash Facade
 

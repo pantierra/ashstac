@@ -35,7 +35,14 @@ defmodule AshStac.PgstacTest do
       {:ok,
        %{
          rows: [
-           [%{"type" => "FeatureCollection", "features" => [item_document()], "links" => []}]
+           [
+             %{
+               "type" => "FeatureCollection",
+               "features" => [item_document()],
+               "links" => [%{"rel" => "self", "href" => "./search"}],
+               "numberReturned" => 1
+             }
+           ]
          ]
        }}
     end
@@ -107,5 +114,11 @@ defmodule AshStac.PgstacTest do
   test "searches items from pgSTAC FeatureCollection results" do
     assert {:ok, [%Item{id: "item-1"}]} =
              Pgstac.search_items(FakeConn, %{"collections" => ["sentinel-2"]})
+  end
+
+  test "returns raw search FeatureCollection results" do
+    assert {:ok, feature_collection} = Pgstac.search(FakeConn, %{"collections" => ["sentinel-2"]})
+    assert feature_collection["numberReturned"] == 1
+    assert [%{"rel" => "self"}] = feature_collection["links"]
   end
 end

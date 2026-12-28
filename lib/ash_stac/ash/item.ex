@@ -1,6 +1,9 @@
 defmodule AshStac.Ash.Item do
   @moduledoc """
   Ash facade for STAC Items.
+
+  This resource has no database data layer. Actions delegate to pgSTAC through
+  `AshStac.Pgstac`.
   """
 
   use Ash.Resource,
